@@ -61,10 +61,12 @@ class NPMPackage(object):
         By default the call is blocking until NPM is finished and output
         is directed to stdout. If ``wait=False`` is passed to the method,
         you get a handle to the process (return value of ``subprocess.Popen``).
+        Its output is sent to a pipe, so read it with ``communicate()`` or from
+        ``stdout``. NPM never finishes if the pipe is full.
 
         :param command: NPM command to run.
         :param args: List of arguments.
-        :param wait: Wait for NPM command to finish. By defaul
+        :param wait: Wait for NPM command to finish. By default ``True``.
         """
         return run_npm(
             dirname(self.package_json_path),

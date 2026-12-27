@@ -62,12 +62,18 @@ Want to use ``yarn`` instead?
 
 By default NPM output is piped through and the function call will wait for NPM
 to finish. If you want to silence the output or interact with process pass
-``wait=False`` and you will get a subprocess.POpen object back:
+``wait=False`` and you will get a ``subprocess.Popen`` object back. NPM then runs
+in the background and its output is sent to a pipe. Use ``communicate()`` to wait
+for NPM to finish and get the output:
 
 .. code-block:: python
 
     p = pkg.install(wait=False)
-    p.wait()
+    output, _ = p.communicate()
+
+You can also read the output line by line from ``p.stdout`` while NPM is running.
+Do not call ``p.wait()`` without reading the output: NPM stops as soon as the pipe
+is full and never finishes.
 
 By default you can run the following NPM commands:
 
