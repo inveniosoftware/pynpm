@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2017 CERN.
 # SPDX-FileCopyrightText: 2022 Graz University of Technology.
 # SPDX-FileCopyrightText: 2026 TU Wien.
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: BSD-3-Clause
 
 [project]
 name = "pynpm"
